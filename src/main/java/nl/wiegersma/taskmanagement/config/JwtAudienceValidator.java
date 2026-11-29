@@ -13,10 +13,10 @@ public class JwtAudienceValidator implements OAuth2TokenValidator<Jwt> {
 
     @Override
     public OAuth2TokenValidatorResult validate(final Jwt jwt) {
-        OAuth2Error error = new OAuth2Error("invalid_token", "The required audience is missing!", null);
-        if (jwt.getAudience().contains(audience)) {
+        if (jwt.getAudience() != null && jwt.getAudience().contains(audience)) {
             return OAuth2TokenValidatorResult.success();
         }
+        OAuth2Error error = new OAuth2Error("invalid_token", "The required audience is missing!", null);
         return OAuth2TokenValidatorResult.failure(error);
     }
 }

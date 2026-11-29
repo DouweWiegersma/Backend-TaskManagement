@@ -13,9 +13,10 @@ import java.util.List;
 public interface CommentMapper {
 
     @Mapping(source = "id", target = "commentId")
+    @Mapping(source = "user_id", target = "username")
+    @Mapping(source = "created_at", target = "createdAt")
     CommentsResponseDto toDto(Comments comment);
 
-    @Mapping(source = "id", target = "commentId")
     List<CommentsResponseDto> toDtoList(List<Comments> comments);
 
     Comments toEntity(CommentsRequestDto commentsRequestDto);

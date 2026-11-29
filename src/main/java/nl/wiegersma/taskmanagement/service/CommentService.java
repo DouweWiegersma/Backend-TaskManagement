@@ -35,4 +35,10 @@ public class CommentService {
         Comments comment = commentRepository.findById(id).orElseThrow(() -> new RecordNotFoundException("Can't find comment with id: " + id));
         return commentMapper.toDto(comment);
     }
+
+    public void deleteComment(Long id) {
+        Comments comment = commentRepository.findById(id)
+                .orElseThrow(() -> new RecordNotFoundException("Can't find comment with id: " + id));
+        commentRepository.delete(comment);
+    }
 }

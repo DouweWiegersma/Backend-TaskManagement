@@ -7,6 +7,7 @@ import nl.wiegersma.taskmanagement.entity.Tasks;
 import nl.wiegersma.taskmanagement.enums.TaskStatus;
 import nl.wiegersma.taskmanagement.exceptions.RecordNotFoundException;
 import nl.wiegersma.taskmanagement.mapper.TaskMapper;
+import nl.wiegersma.taskmanagement.repository.CommentRepository;
 import nl.wiegersma.taskmanagement.repository.ProjectRepository;
 import nl.wiegersma.taskmanagement.repository.TaskRepository;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -23,6 +24,7 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final ProjectRepository projectRepository;
+    private final CommentRepository commentRepository;
     private final TaskMapper taskMapper;
 
 
@@ -86,5 +88,12 @@ public class TaskService {
         tasks.setPriority(tasks.getPriority().prevPriority());
         Tasks updated = taskRepository.save(tasks);
         return taskMapper.toDto(updated);
+    }
+
+    public void deleteTask(Long id) {
+        Tasks task = taskRepository.findById(id)
+                .orElseThrow(() -> new RecordNotFoundException("can't find task with id: " + id));
+        commentRepository.deleteByTask_Id(id);
+        taskRepository.delete(task);
     }
 }
